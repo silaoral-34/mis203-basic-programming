@@ -1,0 +1,9 @@
+Orders: 5
+Revenue: 670.00 TRY
+Average order: 134.00 TRY
+Best seller: Turkish Tea (6)
+Items sold by category:
+  coffee: 2
+  tea: 6
+  food: 4
+Low stock: Cheesecake (2)
