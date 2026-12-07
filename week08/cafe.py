@@ -26,3 +26,40 @@ class MenuItem:
             f"{self.code:<4} {self.name:<14} {self.category:<9} "
             f"{self.price:>6.2f} TRY   stock: {self.stock}"
         )
+class Order:
+    def __init__(self, order_id, customer):
+        self.order_id = int(order_id)
+        self.customer = customer
+        self.lines = []  # list of (code, name, quantity, line_total)
+
+    def add(self, item, quantity):
+        if not item.sell(quantity):
+            return False
+        line_total = round(item.price * quantity, 2)
+        self.lines.append((item.code, item.name, quantity, line_total))
+        return True
+
+    def subtotal(self):
+        return round(sum(line[3] for line in self.lines), 2)
+
+    def discount(self):
+        sub = self.subtotal()
+        if sub >= 300.0:
+            return round(sub * 0.10, 2)
+        return 0.0
+
+    def total(self):
+        return round(self.subtotal() - self.discount(), 2)
+
+    def to_line(self):
+        items_part = ",".join(f"{code}:{qty}" for code, _, qty, _ in self.lines)
+        return f"{self.order_id}|{self.customer}|{items_part}|{self.total():.2f}"
+
+    def receipt(self):
+        lines_out = [f"--- Order {self.order_id}: {self.customer} ---"]
+        for _, name, qty, line_total in self.lines:
+            lines_out.append(f"{qty} x {name:<16} {line_total:>6.2f} TRY")
+        lines_out.append(f"Subtotal: {self.subtotal():.2f} TRY")
+        lines_out.append(f"Discount: {self.discount():.2f} TRY")
+        lines_out.append(f"Total: {self.total():.2f} TRY")
+        return "\n".join(lines_out)
