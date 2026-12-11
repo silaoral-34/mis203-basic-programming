@@ -66,6 +66,7 @@ Create a short detective mystery game in Python using at least two libraries.
 I reviewed the code and tested the game.  
 
 Week 08
+
 AI Tool Used: Gemini Prompt Used: Help build the three-file Campus Cafe Order Desk program in Python with menu display, order taking, stock updates, order history, report generation, and text file storage. What did you change? I adjusted the code to keep the functions shorter and closer to my own coding style so every part is clear to me. Tests:
 
 Discount boundary: Checked a 299.00 TRY subtotal with no discount (0.00 TRY) and a 300.00 TRY or higher subtotal with a 10% discount.
